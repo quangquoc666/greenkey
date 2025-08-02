@@ -1,18 +1,22 @@
-use eframe::egui::{FontDefinitions, FontFamily, Context};
+use eframe::egui::{Context, FontDefinitions, FontFamily};
+use std::sync::Arc;
 
 pub fn setup_fonts(ctx: &Context) {
     let mut fonts = FontDefinitions::default();
 
-    // Thêm font Noto Sans hỗ trợ tiếng Việt
     fonts.font_data.insert(
         "noto_sans".to_owned(),
-        eframe::egui::FontData::from_static(include_bytes!("../assets/NotoSans-Regular.ttf")),
+        Arc::from(eframe::egui::FontData::from_static(include_bytes!(
+            "../assets/NotoSans-Regular.ttf"
+        ))),
     );
 
     // Thêm font Noto Sans Bold
     fonts.font_data.insert(
         "noto_sans_bold".to_owned(),
-        eframe::egui::FontData::from_static(include_bytes!("../assets/NotoSans-Bold.ttf")),
+        Arc::from(eframe::egui::FontData::from_static(include_bytes!(
+            "../assets/NotoSans-Bold.ttf"
+        ))),
     );
 
     // Ưu tiên font Noto Sans cho Proportional
@@ -26,4 +30,4 @@ pub fn setup_fonts(ctx: &Context) {
     }
 
     ctx.set_fonts(fonts);
-} 
+}

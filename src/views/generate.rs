@@ -1,15 +1,15 @@
-use eframe::egui::{Ui, Color32};
-use std::time::{Duration, Instant};
-use chrono::Local;
-use rand::Rng;
 use arboard::Clipboard;
+use chrono::Local;
+use eframe::egui::{Color32, Ui};
+use rand::Rng;
+use std::time::{Duration, Instant};
 
 use crate::{
-    models::{PasswordType, PasswordEntry, AppSettings},
-    localization::Localization,
-    utils::{calculate_strength_score, strength_to_text},
     generators::*,
+    localization::Localization,
+    models::{AppSettings, PasswordEntry, PasswordType},
     storage::save_history,
+    utils::{calculate_strength_score, strength_to_text},
 };
 
 pub struct GenerateView {
@@ -61,10 +61,26 @@ impl GenerateView {
 
         // Password type selector
         ui.horizontal(|ui| {
-            ui.selectable_value(&mut self.password_type, PasswordType::Random, &localization.get("random"));
-            ui.selectable_value(&mut self.password_type, PasswordType::Passphrase, &localization.get("passphrase"));
-            ui.selectable_value(&mut self.password_type, PasswordType::Pattern, &localization.get("pattern"));
-            ui.selectable_value(&mut self.password_type, PasswordType::Memorable, &localization.get("memorable"));
+            ui.selectable_value(
+                &mut self.password_type,
+                PasswordType::Random,
+                &localization.get("random"),
+            );
+            ui.selectable_value(
+                &mut self.password_type,
+                PasswordType::Passphrase,
+                &localization.get("passphrase"),
+            );
+            ui.selectable_value(
+                &mut self.password_type,
+                PasswordType::Pattern,
+                &localization.get("pattern"),
+            );
+            ui.selectable_value(
+                &mut self.password_type,
+                PasswordType::Memorable,
+                &localization.get("memorable"),
+            );
         });
 
         ui.separator();
@@ -82,22 +98,31 @@ impl GenerateView {
                     ui.text_edit_singleline(&mut self.keyword);
                 });
 
-                ui.add(eframe::egui::Slider::new(&mut self.length, 4..=128).text(&localization.get("length")));
-            },
+                ui.add(
+                    eframe::egui::Slider::new(&mut self.length, 4..=128)
+                        .text(&localization.get("length")),
+                );
+            }
             PasswordType::Passphrase => {
                 ui.horizontal(|ui| {
                     ui.label(&localization.get("label"));
                     ui.text_edit_singleline(&mut self.label);
                 });
 
-                ui.add(eframe::egui::Slider::new(&mut self.passphrase_word_count, 2..=10).text(&localization.get("words")));
+                ui.add(
+                    eframe::egui::Slider::new(&mut self.passphrase_word_count, 2..=10)
+                        .text(&localization.get("words")),
+                );
 
                 ui.horizontal(|ui| {
                     ui.label(&localization.get("separator"));
                     ui.text_edit_singleline(&mut self.passphrase_separator);
-                    ui.checkbox(&mut self.passphrase_capitalize, &localization.get("capitalize"));
+                    ui.checkbox(
+                        &mut self.passphrase_capitalize,
+                        &localization.get("capitalize"),
+                    );
                 });
-            },
+            }
             PasswordType::Pattern => {
                 ui.horizontal(|ui| {
                     ui.label(&localization.get("label"));
@@ -110,15 +135,18 @@ impl GenerateView {
                 });
 
                 ui.small(&localization.get("pattern_help"));
-            },
+            }
             PasswordType::Memorable => {
                 ui.horizontal(|ui| {
                     ui.label(&localization.get("label"));
                     ui.text_edit_singleline(&mut self.label);
                 });
 
-                ui.add(eframe::egui::Slider::new(&mut self.length, 6..=32).text(&localization.get("length")));
-            },
+                ui.add(
+                    eframe::egui::Slider::new(&mut self.length, 6..=32)
+                        .text(&localization.get("length")),
+                );
+            }
         }
 
         ui.separator();
@@ -131,7 +159,13 @@ impl GenerateView {
             PasswordType::Memorable => localization.get("generate_memorable"),
         };
 
-        if ui.add_sized([ui.available_width(), 40.0], eframe::egui::Button::new(&button_text)).clicked() {
+        if ui
+            .add_sized(
+                [ui.available_width(), 40.0],
+                eframe::egui::Button::new(&button_text),
+            )
+            .clicked()
+        {
             self.generate_password(settings, history, clipboard);
         }
 
@@ -157,11 +191,19 @@ impl GenerateView {
         ui.horizontal(|ui| {
             ui.label(&localization.get("result"));
 
-            if ui.button("👁").on_hover_text(&localization.get("toggle_visibility")).clicked() {
+            if ui
+                .button("👁")
+                .on_hover_text(&localization.get("toggle_visibility"))
+                .clicked()
+            {
                 self.show_password = !self.show_password;
             }
 
-            if ui.button("📋").on_hover_text(&localization.get("copy")).clicked() {
+            if ui
+                .button("📋")
+                .on_hover_text(&localization.get("copy"))
+                .clicked()
+            {
                 if let Ok(clipboard) = clipboard {
                     if clipboard.set_text(self.result.clone()).is_ok() {
                         self.copy_feedback = Some(Instant::now());
@@ -176,8 +218,10 @@ impl GenerateView {
             "●".repeat(self.result.chars().count())
         };
 
-        ui.add_sized([ui.available_width(), 32.0],
-                     eframe::egui::TextEdit::singleline(&mut display_text));
+        ui.add_sized(
+            [ui.available_width(), 32.0],
+            eframe::egui::TextEdit::singleline(&mut display_text),
+        );
 
         let strength = calculate_strength_score(&self.result);
         let (text, color) = strength_to_text(strength, localization);
@@ -190,7 +234,10 @@ impl GenerateView {
             ui.painter().rect_filled(bar_rect, 2.0, Color32::GRAY);
 
             let fill_width = (bar_rect.width() * strength as f32 / 100.0).max(0.0);
-            let fill_rect = eframe::egui::Rect::from_min_size(bar_rect.min, eframe::egui::vec2(fill_width, bar_rect.height()));
+            let fill_rect = eframe::egui::Rect::from_min_size(
+                bar_rect.min,
+                eframe::egui::vec2(fill_width, bar_rect.height()),
+            );
             ui.painter().rect_filled(fill_rect, 2.0, color);
         });
 
@@ -212,21 +259,31 @@ impl GenerateView {
         let start_time = Instant::now();
 
         self.result = match self.password_type {
-            PasswordType::Random => gen_password(self.length, &self.keyword, &settings.password_options),
+            PasswordType::Random => {
+                gen_password(self.length, &self.keyword, &settings.password_options)
+            }
             PasswordType::Passphrase => generate_passphrase(
                 self.passphrase_word_count,
                 &self.passphrase_separator,
-                self.passphrase_capitalize
+                self.passphrase_capitalize,
             ),
             PasswordType::Pattern => generate_pattern_password(&self.pattern_template),
             PasswordType::Memorable => generate_memorable_password(self.length),
         };
 
         let entry = PasswordEntry {
-            id: format!("{}{}", Local::now().timestamp(), rand::thread_rng().gen::<u32>()),
+            id: format!(
+                "{}{}",
+                Local::now().timestamp(),
+                rand::rng().random::<u32>()
+            ),
             value: self.result.clone(),
             created_at: Local::now().format("%Y-%m-%d %H:%M:%S").to_string(),
-            label: if self.label.is_empty() { format!("Password {}", history.len() + 1) } else { self.label.clone() },
+            label: if self.label.is_empty() {
+                format!("Password {}", history.len() + 1)
+            } else {
+                self.label.clone()
+            },
             length: self.result.chars().count(),
             strength: calculate_strength_score(&self.result),
             category: match self.password_type {
@@ -262,4 +319,4 @@ impl GenerateView {
         self.generation_time = Some(start_time);
         self.label.clear();
     }
-} 
+}

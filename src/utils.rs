@@ -15,20 +15,38 @@ pub fn calculate_strength_score(password: &str) -> u8 {
     };
 
     // Character variety
-    if password.chars().any(|c| c.is_lowercase()) { score += 10; }
-    if password.chars().any(|c| c.is_uppercase()) { score += 10; }
-    if password.chars().any(|c| c.is_numeric()) { score += 10; }
-    if password.chars().any(|c| "!@#$%^&*()_+-=[]{}|;:,.<>?".contains(c)) { score += 20; }
+    if password.chars().any(|c| c.is_lowercase()) {
+        score += 10;
+    }
+    if password.chars().any(|c| c.is_uppercase()) {
+        score += 10;
+    }
+    if password.chars().any(|c| c.is_numeric()) {
+        score += 10;
+    }
+    if password
+        .chars()
+        .any(|c| "!@#$%^&*()_+-=[]{}|;:,.<>?".contains(c))
+    {
+        score += 20;
+    }
 
     // Complexity bonus
     let char_types = [
         password.chars().any(|c| c.is_lowercase()),
         password.chars().any(|c| c.is_uppercase()),
         password.chars().any(|c| c.is_numeric()),
-        password.chars().any(|c| "!@#$%^&*()_+-=[]{}|;:,.<>?".contains(c)),
-    ].iter().filter(|&&x| x).count();
+        password
+            .chars()
+            .any(|c| "!@#$%^&*()_+-=[]{}|;:,.<>?".contains(c)),
+    ]
+    .iter()
+    .filter(|&&x| x)
+    .count();
 
-    if char_types >= 3 { score += 10; }
+    if char_types >= 3 {
+        score += 10;
+    }
 
     score.min(100)
 }
@@ -42,4 +60,4 @@ pub fn strength_to_text(score: u8, localization: &Localization) -> (String, Colo
         _ => ("excellent", Color32::from_rgb(13, 110, 253)),
     };
     (localization.get(key), color)
-} 
+}

@@ -121,4 +121,4 @@ pub enum ViewMode {
     History,
     Analytics,
     Settings,
-} 
+}

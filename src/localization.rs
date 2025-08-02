@@ -14,7 +14,7 @@ impl Localization {
             // Main UI
             (Language::English, "app_title") => "🔐 GreenKey".to_string(),
             (Language::Vietnamese, "app_title") => "🔐 GreenKey".to_string(),
-            
+
             // Navigation
             (Language::English, "generate") => "🎲".to_string(),
             (Language::Vietnamese, "generate") => "🎲".to_string(),
@@ -24,7 +24,7 @@ impl Localization {
             (Language::Vietnamese, "analytics") => "📊".to_string(),
             (Language::English, "settings") => "⚙️".to_string(),
             (Language::Vietnamese, "settings") => "⚙️".to_string(),
-            
+
             // Generate View
             (Language::English, "random") => "🎲 Random".to_string(),
             (Language::Vietnamese, "random") => "🎲 Ngẫu nhiên".to_string(),
@@ -34,7 +34,7 @@ impl Localization {
             (Language::Vietnamese, "pattern") => "🔤 Mẫu".to_string(),
             (Language::English, "memorable") => "🧠 Memorable".to_string(),
             (Language::Vietnamese, "memorable") => "🧠 Dễ nhớ".to_string(),
-            
+
             (Language::English, "label") => "Label:".to_string(),
             (Language::Vietnamese, "label") => "Nhãn:".to_string(),
             (Language::English, "keyword") => "Keyword:".to_string(),
@@ -49,9 +49,13 @@ impl Localization {
             (Language::Vietnamese, "capitalize") => "Viết hoa".to_string(),
             (Language::English, "pattern_input") => "Pattern:".to_string(),
             (Language::Vietnamese, "pattern_input") => "Mẫu:".to_string(),
-            (Language::English, "pattern_help") => "L=Upper, l=lower, d=digit, s=symbol, others=literal".to_string(),
-            (Language::Vietnamese, "pattern_help") => "L=Hoa, l=thường, d=số, s=ký tự, khác=nguyên văn".to_string(),
-            
+            (Language::English, "pattern_help") => {
+                "L=Upper, l=lower, d=digit, s=symbol, others=literal".to_string()
+            }
+            (Language::Vietnamese, "pattern_help") => {
+                "L=Hoa, l=thường, d=số, s=ký tự, khác=nguyên văn".to_string()
+            }
+
             (Language::English, "generate_password") => "Generate Password".to_string(),
             (Language::Vietnamese, "generate_password") => "Tạo mật khẩu".to_string(),
             (Language::English, "generate_passphrase") => "Generate Passphrase".to_string(),
@@ -62,7 +66,7 @@ impl Localization {
             (Language::Vietnamese, "generate_memorable") => "Tạo dễ nhớ".to_string(),
             (Language::English, "generated_instantly") => "✨ Generated instantly".to_string(),
             (Language::Vietnamese, "generated_instantly") => "✨ Tạo ngay lập tức".to_string(),
-            
+
             (Language::English, "result") => "Result:".to_string(),
             (Language::Vietnamese, "result") => "Kết quả:".to_string(),
             (Language::English, "toggle_visibility") => "Toggle visibility".to_string(),
@@ -73,7 +77,7 @@ impl Localization {
             (Language::Vietnamese, "strength") => "Độ mạnh:".to_string(),
             (Language::English, "copied") => "✅ Copied!".to_string(),
             (Language::Vietnamese, "copied") => "✅ Đã sao chép!".to_string(),
-            
+
             // Strength levels
             (Language::English, "very_weak") => "Very Weak".to_string(),
             (Language::Vietnamese, "very_weak") => "Rất yếu".to_string(),
@@ -85,7 +89,7 @@ impl Localization {
             (Language::Vietnamese, "good") => "Tốt".to_string(),
             (Language::English, "excellent") => "Excellent".to_string(),
             (Language::Vietnamese, "excellent") => "Xuất sắc".to_string(),
-            
+
             // History View
             (Language::English, "favorites_only") => "Favorites only".to_string(),
             (Language::Vietnamese, "favorites_only") => "Chỉ yêu thích".to_string(),
@@ -93,7 +97,7 @@ impl Localization {
             (Language::Vietnamese, "clear_all") => "Xóa tất cả".to_string(),
             (Language::English, "no_entries") => "No entries found".to_string(),
             (Language::Vietnamese, "no_entries") => "Không tìm thấy mục nào".to_string(),
-            
+
             // Analytics View
             (Language::English, "analytics_title") => "📊 Analytics".to_string(),
             (Language::Vietnamese, "analytics_title") => "📊 Phân tích".to_string(),
@@ -107,7 +111,7 @@ impl Localization {
             (Language::Vietnamese, "strength_distribution") => "🔒 Phân bố độ mạnh".to_string(),
             (Language::English, "recent_activity") => "🕐 Recent Activity".to_string(),
             (Language::Vietnamese, "recent_activity") => "🕐 Hoạt động gần đây".to_string(),
-            
+
             // Settings View
             (Language::English, "settings_title") => "⚙️ Settings".to_string(),
             (Language::Vietnamese, "settings_title") => "⚙️ Cài đặt".to_string(),
@@ -159,21 +163,29 @@ impl Localization {
             (Language::Vietnamese, "english") => "Tiếng Anh".to_string(),
             (Language::English, "vietnamese") => "Tiếng Việt".to_string(),
             (Language::Vietnamese, "vietnamese") => "Tiếng Việt".to_string(),
-            
+
             (Language::English, "clear_all_data") => "🗑️ CLEAR ALL DATA".to_string(),
             (Language::Vietnamese, "clear_all_data") => "🗑️ XÓA TOÀN BỘ DỮ LIỆU".to_string(),
             (Language::English, "confirm_delete_title") => "⚠️ WARNING".to_string(),
             (Language::Vietnamese, "confirm_delete_title") => "⚠️ CẢNH BÁO".to_string(),
-            (Language::English, "confirm_delete_msg1") => "Are you sure you want to delete ALL data?".to_string(),
-            (Language::Vietnamese, "confirm_delete_msg1") => "Bạn có chắc chắn muốn xóa TOÀN BỘ dữ liệu?".to_string(),
-            (Language::English, "confirm_delete_msg2") => "This action CANNOT be undone!".to_string(),
-            (Language::Vietnamese, "confirm_delete_msg2") => "Hành động này KHÔNG THỂ HOÀN TÁC!".to_string(),
+            (Language::English, "confirm_delete_msg1") => {
+                "Are you sure you want to delete ALL data?".to_string()
+            }
+            (Language::Vietnamese, "confirm_delete_msg1") => {
+                "Bạn có chắc chắn muốn xóa TOÀN BỘ dữ liệu?".to_string()
+            }
+            (Language::English, "confirm_delete_msg2") => {
+                "This action CANNOT be undone!".to_string()
+            }
+            (Language::Vietnamese, "confirm_delete_msg2") => {
+                "Hành động này KHÔNG THỂ HOÀN TÁC!".to_string()
+            }
             (Language::English, "cancel") => "❌ Cancel".to_string(),
             (Language::Vietnamese, "cancel") => "❌ Hủy".to_string(),
             (Language::English, "delete_all") => "🗑️ DELETE ALL".to_string(),
             (Language::Vietnamese, "delete_all") => "🗑️ XÓA TẤT CẢ".to_string(),
-            
+
             _ => key.to_string(), // Fallback to key if not found
         }
     }
-} 
+}

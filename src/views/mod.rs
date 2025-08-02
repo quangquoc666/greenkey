@@ -1,4 +1,4 @@
+pub mod analytics;
 pub mod generate;
 pub mod history;
-pub mod analytics;
-pub mod settings; 
+pub mod settings;

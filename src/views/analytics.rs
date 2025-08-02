@@ -1,19 +1,12 @@
-use eframe::egui::Ui;
 use eframe::egui::Color32;
+use eframe::egui::Ui;
 
-use crate::{
-    models::PasswordEntry,
-    localization::Localization,
-};
+use crate::{localization::Localization, models::PasswordEntry};
 
 pub struct AnalyticsView;
 
 impl AnalyticsView {
-    pub fn show(
-        ui: &mut Ui,
-        localization: &Localization,
-        history: &[PasswordEntry],
-    ) {
+    pub fn show(ui: &mut Ui, localization: &Localization, history: &[PasswordEntry]) {
         ui.heading(&localization.get("analytics_title"));
         ui.separator();
 
@@ -36,8 +29,11 @@ impl AnalyticsView {
             ui.group(|ui| {
                 ui.vertical_centered(|ui| {
                     let avg_strength: f32 = if !history.is_empty() {
-                        history.iter().map(|e| e.strength as f32).sum::<f32>() / history.len() as f32
-                    } else { 0.0 };
+                        history.iter().map(|e| e.strength as f32).sum::<f32>()
+                            / history.len() as f32
+                    } else {
+                        0.0
+                    };
                     ui.heading(format!("{:.1}", avg_strength));
                     ui.label(&localization.get("avg_strength"));
                 });
@@ -78,7 +74,8 @@ impl AnalyticsView {
         });
 
         ui.collapsing(&localization.get("recent_activity"), |ui| {
-            let recent: Vec<_> = history.iter()
+            let recent: Vec<_> = history
+                .iter()
                 .filter(|e| e.last_used.is_some())
                 .take(10)
                 .collect();
@@ -93,4 +90,4 @@ impl AnalyticsView {
             }
         });
     }
-} 
+}

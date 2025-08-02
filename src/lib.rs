@@ -1,10 +1,10 @@
 pub mod app;
-pub mod models;
-pub mod utils;
-pub mod localization;
-pub mod generators;
-pub mod views;
-pub mod storage;
 pub mod fonts;
+pub mod generators;
+pub mod localization;
+pub mod models;
+pub mod storage;
+pub mod utils;
+pub mod views;
 
-pub use app::SuperPassApp; 
+pub use app::SuperPassApp;
