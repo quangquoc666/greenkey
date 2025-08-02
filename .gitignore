@@ -1,0 +1,16 @@
+# Rust
+/target/
+**/*.rs.bk
+*.log
+*.tmp
+
+# IDE
+.idea/
+.vscode/
+.DS_Store
+
+# System
+Thumbs.db
+
+# Assets (nếu không muốn public font, hãy bỏ comment dòng dưới)
+# /assets/*.ttf
